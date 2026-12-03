@@ -1,25 +1,25 @@
 class Molcajete < Formula
   desc "Clientless remote desktop gateway (RDP, VNC, SSH) in Rust"
   homepage "https://github.com/molcajete-dev/molcajete"
-  version "0.1.0"
+  version "0.1.1"
   license "Apache-2.0"
 
   depends_on "ffmpeg"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.1.0/molcajete-v0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "da2226741e169d0bcd22dc90cbd227ae73fa1fa4119d9c2c6642ead3912d6c65"
+      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.1.1/molcajete-v0.1.1-aarch64-apple-darwin.tar.gz"
+      sha256 "3635a451b63be6e7a7273b923b06c086b785946f23e037995e8676eb62749b7f"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.1.0/molcajete-v0.1.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "aa93b87179b3c487a89930456f878bfa8394718cea147dd65f0efd6945ed6e47"
+      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.1.1/molcajete-v0.1.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "75a523d6fcbd48a0759a6e05d6d5e5674b36011e483771bb505e4703612cc71a"
     elsif Hardware::CPU.intel?
-      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.1.0/molcajete-v0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "7b98b7e276da2da9cf382155b3dec63e5a9389a0d511f84a77cc34b8b68a585b"
+      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.1.1/molcajete-v0.1.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "c9ca721493c22787580cf37c620ddc6f7a3dce29e9e6c6305107df81bd2aa33e"
     end
   end
 
@@ -27,16 +27,45 @@ class Molcajete < Formula
     bin.install "molcajete-gateway"
     bin.install "molcajeted"
     pkgshare.install "gateway.example.toml"
+    pkgshare.install "molcajeted.example.toml"
+  end
+
+  def post_install
+    (etc/"molcajete").mkpath
+    (var/"lib/molcajete").mkpath
+    (var/"log").mkpath
+
+    molcajeted_conf = etc/"molcajete/molcajeted.toml"
+    unless molcajeted_conf.exist?
+      video_order = OS.mac? ? '["h265", "h264", "av1"]' : '["av1", "h265", "h264"]'
+      molcajeted_conf.write <<~TOML
+        # User-owned configuration for molcajeted (preserved across upgrades).
+        # Full reference: #{pkgshare}/molcajeted.example.toml
+        bind_host = "127.0.0.1"
+        bind_port = 4822
+        video = #{video_order}
+      TOML
+    end
+
+    gateway_conf = etc/"molcajete/gateway.toml"
+    unless gateway_conf.exist?
+      gateway_conf.write <<~TOML
+        # User-owned configuration for molcajete-gateway (preserved across upgrades).
+        # Full reference: #{pkgshare}/gateway.example.toml
+        [server]
+        listen = "127.0.0.1:8080"
+        data_dir = "#{var}/lib/molcajete"
+
+        [guacd]
+        host = "127.0.0.1"
+        port = 4822
+      TOML
+    end
   end
 
   service do
-    run [opt_bin/"molcajeted"]
-    environment_variables(
-      MOLCAJETED_BIND_HOST: "127.0.0.1",
-      MOLCAJETED_BIND_PORT: "4822",
-      MOLCAJETED_VIDEO: "h265,h264,av1",
-      MOLCAJETED_FFMPEG: Formula["ffmpeg"].opt_bin/"ffmpeg",
-    )
+    run [opt_bin/"molcajeted", "--config", etc/"molcajete/molcajeted.toml"]
+    environment_variables PATH: "#{Formula["ffmpeg"].opt_bin}:#{std_service_path_env}"
     keep_alive true
     log_path var/"log/molcajeted.log"
     error_log_path var/"log/molcajeted.log"
@@ -44,11 +73,19 @@ class Molcajete < Formula
 
   def caveats
     <<~EOS
+      Configuration lives in (preserved across upgrades):
+        #{etc}/molcajete/molcajeted.toml
+        #{etc}/molcajete/gateway.toml
+
       To start molcajeted as a background service (enabling VideoToolbox on macOS):
         brew services start molcajete
 
-      To run the gateway locally (serves the embedded web UI on http://127.0.0.1:8080):
-        molcajete-gateway
+      To run molcajete-gateway as a background service:
+        brew install molcajete-dev/tap/molcajete-gateway
+        brew services start molcajete-gateway
+
+      Or run the gateway in the foreground (serves http://127.0.0.1:8080):
+        molcajete-gateway --config #{etc}/molcajete/gateway.toml
     EOS
   end
 
