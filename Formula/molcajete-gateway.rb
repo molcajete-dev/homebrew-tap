@@ -1,25 +1,25 @@
 class MolcajeteGateway < Formula
   desc "Background service for molcajete-gateway"
   homepage "https://github.com/molcajete-dev/molcajete"
-  version "0.2.3"
+  version "0.2.4"
   license "Apache-2.0"
 
   depends_on "molcajete-dev/tap/molcajete"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.3/molcajete-v0.2.3-aarch64-apple-darwin.tar.gz"
-      sha256 "b6c4f884a7a5177b358756c83fb9008229e5e07fc8197f0e9a27af870526d506"
+      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.4/molcajete-v0.2.4-aarch64-apple-darwin.tar.gz"
+      sha256 "ef52466ad8d2e9cc0797fb743b5d8b628311c18b953ae8268992bbefa61d9523"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.3/molcajete-v0.2.3-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "21858f55a62fa28503d0d369e6a3aa7023a93661bec793a0cd322eafaebdde8d"
+      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.4/molcajete-v0.2.4-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "dcf2c0309bf0d8a93752c14fa89e217290bce06d5b9b6f80fd6a58c5b779181e"
     elsif Hardware::CPU.intel?
-      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.3/molcajete-v0.2.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "90f6eee762fcdf3d485399391a081dd5c2635c51eacb8172194845533b1948b8"
+      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.4/molcajete-v0.2.4-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "60ea3e7f6759fc61dacf27d463bdc7cddaa101c86d145ee69d9be86faedc923a"
     end
   end
 
