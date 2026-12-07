@@ -1,25 +1,25 @@
 class Molcajete < Formula
   desc "Clientless remote desktop gateway (RDP, VNC, SSH) in Rust"
   homepage "https://github.com/molcajete-dev/molcajete"
-  version "0.2.4"
+  version "0.2.5"
   license "Apache-2.0"
 
   depends_on "ffmpeg"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.4/molcajete-v0.2.4-aarch64-apple-darwin.tar.gz"
-      sha256 "ef52466ad8d2e9cc0797fb743b5d8b628311c18b953ae8268992bbefa61d9523"
+      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.5/molcajete-v0.2.5-aarch64-apple-darwin.tar.gz"
+      sha256 "54516c194ec2bdfd811d9e9456eb7f2bf2e7f69bf6ae639968ef06f61e99bf64"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.4/molcajete-v0.2.4-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "dcf2c0309bf0d8a93752c14fa89e217290bce06d5b9b6f80fd6a58c5b779181e"
+      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.5/molcajete-v0.2.5-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "f5e74190028f8bcbd35b984080121bc4a1bb74bbc308d064487e829d14cb42b2"
     elsif Hardware::CPU.intel?
-      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.4/molcajete-v0.2.4-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "60ea3e7f6759fc61dacf27d463bdc7cddaa101c86d145ee69d9be86faedc923a"
+      url "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.5/molcajete-v0.2.5-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "1be3522e2f0e48f1b52779be6239f11057f4dfb6dba04b4a0e4ae9ec79f25b81"
     end
   end
 
