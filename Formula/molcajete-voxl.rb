@@ -1,23 +1,23 @@
 class MolcajeteVoxl < Formula
   desc "voxl low-latency desktop streaming plugin for molcajete"
   homepage "https://github.com/molcajete-dev/molcajete-voxl"
-  version "0.3.0"
+  version "0.3.1"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/molcajete-dev/molcajete-voxl/releases/download/v0.3.0/molcajete-voxl-v0.3.0-aarch64-apple-darwin.tar.gz"
-      sha256 "e90dafb474fa151fb0194e58c2a5e8e7031c1174ea2fe7a93f1122b3af4c18cf"
+      url "https://github.com/molcajete-dev/molcajete-voxl/releases/download/v0.3.1/molcajete-voxl-v0.3.1-aarch64-apple-darwin.tar.gz"
+      sha256 "f3952c7339b15cc626e23189739271d65ecb7c6f878a5f5d8db3937be431cc22"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/molcajete-dev/molcajete-voxl/releases/download/v0.3.0/molcajete-voxl-v0.3.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "b776d4b40d15c61e3478ed47354debc7add2b39f553969aa2ec650e3b031f42d"
+      url "https://github.com/molcajete-dev/molcajete-voxl/releases/download/v0.3.1/molcajete-voxl-v0.3.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "2be07de4166fe9c2a017937e2f59a09a41195e21683ea0a1a20dd1a5e9432994"
     elsif Hardware::CPU.intel?
-      url "https://github.com/molcajete-dev/molcajete-voxl/releases/download/v0.3.0/molcajete-voxl-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1a4602818b8f6dd2e865a6c012fac81e351d37f71c62bf3760bae14fb016c54a"
+      url "https://github.com/molcajete-dev/molcajete-voxl/releases/download/v0.3.1/molcajete-voxl-v0.3.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "2af7b92dfe1cfca04b47a8a60ce3f6cf29440c1641822b914078cd5ab451e09e"
     end
   end
 
